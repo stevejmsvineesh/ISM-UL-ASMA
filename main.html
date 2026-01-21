@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 33 Beautiful Names of Allah</title>
+  <link rel="icon" href="ism-ul-asma.ico" type="image/x-icon">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+      color: #333;
+    }
+
+    /* Navigation */
+    nav {
+      background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+      padding: 20px 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: 0.3s;
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Landing Section */
+    .landing {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 30px;
+      background: linear-gradient(135deg, rgba(176, 138, 60, 0.1) 0%, rgba(245, 241, 232, 0.8) 100%);
+      position: relative;
+    }
+
+    .landing-image {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      padding: 10px;
+      background: #fdfbf7;
+      border: 6px solid #f5f1e8;
+      box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 1;
+    }
+
+    .landing-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .landing-image.quran {
+      top: 15%;
+      left: 8%;
+      transform: rotate(-8deg);
+    }
+
+    .landing-image.incense {
+      top: 50%;
+      right: 5%;
+      transform: rotate(12deg);
+    }
+
+    .landing-image.mosque {
+      bottom: 12%;
+      left: 6%;
+      transform: rotate(6deg);
+    }
+
+    .landing-content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+    }
+
+    .landing h1 {
+      font-size: 3.5rem;
+      color: #8b6914;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .landing .arabic {
+      font-size: 2.5rem;
+      color: #b08a3c;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .landing p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    .landing .cta {
+      background: linear-gradient(135deg, #b08a3c 0%, #8b6914 100%);
+      color: white;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(139, 105, 20, 0.4);
+      transition: 0.3s;
+    }
+
+    .landing .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(139, 105, 20, 0.6);
+    }
+
+    /* Cards Section */
+    .cards-section {
+      padding: 60px 30px;
+      display: none;
+    }
+
+    .cards-section.active {
+      display: block;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #8b6914;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(120, 100, 80, 0.25);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.25),
+        0 0 20px rgba(200, 170, 90, 0.35);
+      border-color: rgba(200, 170, 90, 0.6);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-number {
+      font-size: 1rem;
+      color: #b08a3c;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .audio-btn {
+      background: linear-gradient(135deg, #b08a3c 0%, #8b6914 100%);
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(139, 105, 20, 0.3);
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(139, 105, 20, 0.5);
+    }
+
+    .audio-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    .calligraphy {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .calligraphy img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-content {
+      text-align: center;
+    }
+
+    .card-content h2 {
+      font-size: 1.8rem;
+      color: #8b6914;
+      margin-bottom: 10px;
+    }
+
+    .transliteration {
+      font-size: 1.1rem;
+      color: #b08a3c;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    .meaning {
+      font-size: 1rem;
+      color: #666;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* About & Contact Sections */
+    .info-section {
+      padding: 60px 30px;
+      display: none;
+      min-height: 80vh;
+    }
+
+    .info-section.active {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .info-section#about .info-content {
+      background: beige;
+      box-shadow: none;
+      padding: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .info-section#about img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+    }
+
+    .info-content {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .info-content h2 {
+      font-size: 2.5rem;
+      color: #8b6914;
+      margin-bottom: 30px;
+    }
+
+    .info-content p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .landing-image {
+        width: 140px;
+        height: 140px;
+        padding: 8px;
+        border-width: 5px;
+      }
+
+      .landing-image.quran {
+        top: 10%;
+        left: 3%;
+      }
+
+      .landing-image.incense {
+        top: 45%;
+        right: 2%;
+      }
+
+      .landing-image.mosque {
+        bottom: 8%;
+        left: 3%;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 0.9rem;
+      }
+
+      .landing h1 {
+        font-size: 2.5rem;
+      }
+
+      .landing .arabic {
+        font-size: 2rem;
+      }
+
+      .calligraphy-text {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo"></div>
+      <ul>
+        <li><a href="#" onclick="showSection('landing')">Home</a></li>
+        <li><a href="#" onclick="showSection('about')">About</a></li>
+        <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+        <li><a href="#" onclick="showSection('flashcards')">Memorize</a></li>
+        <li><a href="#" onclick="window.open('index.html')">Daily Challenge</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- Landing Section -->
+  <section class="landing active" id="landing">
+    <!-- Decorative Images -->
+    <div class="landing-image quran">
+      <img src="quran.jpg" alt="Quran">
+    </div>
+    <div class="landing-image incense">
+      <img src="incense.webp" alt="Incense">
+    </div>
+    <div class="landing-image mosque">
+      <img src="mosque.jpg" alt="Mosque">
+    </div>
+
+    <div class="landing-content">
+      <h1>The Beautiful Names of Allah</h1>
+      <div class="arabic">الأسماء الحسنى</div>
+      <p>
+        The 99 Names of Allah (Asma ul Husna) are the divine attributes and qualities by which Allah has described Himself in the Holy Quran and through the teachings of Prophet Muhammad (peace be upon him). Each name reveals a unique aspect of Allah's infinite perfection, mercy, and power. By learning, understanding, and remembering these sacred names, we draw closer to our Creator and deepen our faith. This collection presents the first 33 names with their meanings, transliterations, and beautiful descriptions to guide you on this spiritual journey.
+      </p>
+      <button class="cta" onclick="showSection('names')">Explore the Names</button>
+    </div>
+  </section>
+
+  <!-- Names Section -->
+  <section class="cards-section" id="names">
+    <div class="container">
+      <h2 class="section-title">The First 33 Names of Allah</h2>
+      
+      <!-- Cards will be generated here -->
+      <div id="cards-container"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="info-section" id="about">
+    <div class="info-content">
+
+
+      <!-- BEGIN: 99 Names Intro Section -->
+<div style="
+    width:100% !important;
+    padding:40px 20px !important;
+    box-sizing:border-box !important;
+    background:white !important;
+    color:#222 !important;
+    font-family:Arial, sans-serif !important;
+">
+
+    <h1 style="
+        font-size:2.4rem !important;
+        margin:0 0 20px 0 !important;
+        text-align:center !important;
+        color:#05668d !important;
+    ">
+        99 Names of Allah (Al Asma Ul Husna)
+    </h1>
+
+    <div style="
+        max-width:900px !important;
+        margin:0 auto !important;
+        font-size:1.1rem !important;
+        line-height:1.7 !important;
+    ">
+        <p style="margin-bottom:15px !important;">
+            The first pillar of īmān (faith) in Islam is Belief in Allah. As Muslims, we believe in Allah according to His beautiful Names and Attributes, which have been revealed in the Noble Qur’an and authentic Sunnah. Allah has mentioned His Names repeatedly throughout the Qur’an to help us know Him, understand His perfection, and draw closer to Him through worship and supplication.
+        </p>
+
+        <p style="margin-bottom:15px !important;">
+            Learning and reflecting upon the Names of Allah (Al-Asmā’ al-Ḥusnā – The Most Beautiful Names) is among the most noble acts of worship. There is nothing more sacred and blessed than knowing our Creator and living by the guidance these Names provide.
+        </p>
+
+        <p style="margin-bottom:15px !important;">
+            How can we truly worship, love, fear, hope in, and place our trust in Allah if we do not know Him through His Names and Attributes?
+        </p>
+
+        <p style="
+            margin-bottom:10px !important;
+            font-weight:bold !important;
+            color:#028090 !important;
+        ">
+            Allah says in the Qur’an:
+        </p>
+    </div>
+
+<div style="
+    width:100% !important;
+    padding:40px 20px !important;
+    background:#f5f5dc !important;
+    box-sizing:border-box !important;
+    font-family:Arial, sans-serif !important;
+">
+
+    <div style="
+        max-width:900px !important;
+        margin:0 auto !important;
+        display:flex !important;
+        flex-direction:column !important;
+        gap:25px !important;
+    ">
+
+        <!-- Quote 1 -->
+        <div style="
+            background:white !important;
+            padding:20px !important;
+            border-left:6px solid #02c39a !important;
+            border-radius:6px !important;
+            box-shadow:0 2px 6px rgba(0,0,0,0.1) !important;
+            font-size:1.05rem !important;
+            line-height:1.7 !important;
+        ">
+            “Allah has the Most Beautiful Names. So call upon Him by them, and keep away from those who abuse His Names. They will be punished for what they used to do.”  
+            <span style="color:#028090 !important; font-weight:bold !important;">(Quran 7:180)</span>
+        </div>
+
+        <!-- Quote 2 -->
+        <div style="
+            background:white !important;
+            padding:20px !important;
+            border-left:6px solid #02c39a !important;
+            border-radius:6px !important;
+            box-shadow:0 2px 6px rgba(0,0,0,0.1) !important;
+            font-size:1.05rem !important;
+            line-height:1.7 !important;
+        ">
+            “Allah – there is no god ˹worthy of worship˺ except Him. He has the Most Beautiful Names.”  
+            <span style="color:#028090 !important; font-weight:bold !important;">(Quran 20:8)</span>
+        </div>
+
+        <!-- Quote 3 -->
+        <div style="
+            background:white !important;
+            padding:20px !important;
+            border-left:6px solid #02c39a !important;
+            border-radius:6px !important;
+            box-shadow:0 2px 6px rgba(0,0,0,0.1) !important;
+            font-size:1.05rem !important;
+            line-height:1.7 !important;
+        ">
+            “He is Allah: the Creator, the Inventor, the Shaper. He ˹alone˺ has the Most Beautiful Names. Whatever is in the heavens and the earth ˹constantly˺ glorifies Him. And He is the Almighty, All-Wise.”  
+            <span style="color:#028090 !important; font-weight:bold !important;">(Quran 59:24)</span>
+        </div>
+
+        <p style="
+            margin-top:10px !important;
+            font-weight:bold !important;
+            color:#028090 !important;
+        ">
+            Prophet Muhammad ﷺ said:
+        </p>
+
+        <!-- Hadith 1 -->
+        <div style="
+            background:white !important;
+            padding:20px !important;
+            border-left:6px solid #05668d !important;
+            border-radius:6px !important;
+            box-shadow:0 2px 6px rgba(0,0,0,0.1) !important;
+            font-size:1.05rem !important;
+            line-height:1.7 !important;
+        ">
+            “Indeed, Allah has ninety-nine Names, one hundred less one, whoever encompasses them (iḥṣā’ahā) will enter Paradise.”  
+            <span style="color:#05668d !important; font-weight:bold !important;">(Ṣaḥīḥ al-Bukhārī 2736)</span>
+        </div>
+
+        <!-- Hadith 2 -->
+        <div style="
+            background:white !important;
+            padding:20px !important;
+            border-left:6px solid #05668d !important;
+            border-radius:6px !important;
+            box-shadow:0 2px 6px rgba(0,0,0,0.1) !important;
+            font-size:1.05rem !important;
+            line-height:1.7 !important;
+        ">
+            “Verily, there are ninety-nine Names of Allah; whoever preserves them (aḥṣāhā) will enter Paradise. Allah is Witr (One/Odd) and loves what is odd.”  
+            <span style="color:#05668d !important; font-weight:bold !important;">(Ṣaḥīḥ Muslim 2677a)</span>
+        </div>
+
+    </div>
+
+</div>
+</div>
+<!-- END: Quotes Section -->
+
+
+
+    </div>
+  </section>
+
+  <section class="info-section" id="flashcards">
+    <iframe src="flashcards.html" frameborder="0" width="500", height="1000"></iframe>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="info-section" id="contact">
+    <div class="info-content">
+      <h2>Contact Us</h2>
+      <p>
+        If you have questions, suggestions, or would like to learn more about the Beautiful Names of Allah, please feel free to reach out to us.
+      </p>
+      <p>
+        May Allah guide us all on the path of knowledge and understanding.
+      </p>
+      <p style="margin-top: 30px;">
+        <strong>Email:</strong> ism.ul.asma@gmail.com<br>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    // Data for the 33 Names of Allah
+    const namesData = [
+      {
+        arabic: "ٱلْرَّحْمَـانُ",
+        transliteration: "Ar-Rahman",
+        meaning: "The Most Compassionate",
+        description: "The One who has plenty of mercy for the believers and the blasphemers in this world and especially for the believers in the hereafter."
+      },
+      {
+        arabic: "ٱلْرَّحِيْمُ",
+        transliteration: "Ar-Rahim",
+        meaning: "The Most Merciful",
+        description: "The One who has plenty of mercy for the believers, showing special mercy and compassion to those who believe and follow His guidance."
+      },
+      {
+        arabic: "ٱلْمَلِكُ",
+        transliteration: "Al-Malik",
+        meaning: "The King",
+        description: "The Sovereign Lord, the One with the complete dominion, the One whose dominion is clear from imperfection."
+      },
+      {
+        arabic: "ٱلْقُدُّوسُ",
+        transliteration: "Al-Quddus",
+        meaning: "The Most Holy",
+        description: "The One who is pure from any imperfection and clear from children, partners, and any need."
+      },
+      {
+        arabic: "ٱلْسَّلَامُ",
+        transliteration: "As-Salam",
+        meaning: "The Source of Peace",
+        description: "The One who is free from every imperfection and whose essence is peace itself."
+      },
+      {
+        arabic: "ٱلْمُؤْمِنُ",
+        transliteration: "Al-Mu'min",
+        meaning: "The Inspirer of Faith",
+        description: "The One who witnessed for Himself that no one is God but Him, and witnessed for His believers that they are truthful in their belief."
+      },
+      {
+        arabic: "ٱلْمُهَيْمِنُ",
+        transliteration: "Al-Muhaymin",
+        meaning: "The Guardian",
+        description: "The One who witnesses the saying and deeds of His creatures, protecting and preserving all of creation."
+      },
+      {
+        arabic: "ٱلْعَزِيزُ",
+        transliteration: "Al-Aziz",
+        meaning: "The Almighty",
+        description: "The Strong, the Defeater who is not defeated, the One who possesses all power and might."
+      },
+      {
+        arabic: "ٱلْجَبَّارُ",
+        transliteration: "Al-Jabbar",
+        meaning: "The Compeller",
+        description: "The One who compels His creatures to do whatever He wills, the One who repairs and restores."
+      },
+      {
+        arabic: "ٱلْمُتَكَبِّرُ",
+        transliteration: "Al-Mutakabbir",
+        meaning: "The Supreme",
+        description: "The One who is clear from the attributes of the creatures and from resembling them, the One who possesses all greatness."
+      },
+      {
+        arabic: "ٱلْخَالِقُ",
+        transliteration: "Al-Khaliq",
+        meaning: "The Creator",
+        description: "The One who brings everything from non-existence to existence, the Planner and Designer of all creation."
+      },
+      {
+        arabic: "ٱلْبَارِئُ",
+        transliteration: "Al-Bari",
+        meaning: "The Maker of Order",
+        description: "The Creator who has the power to turn the entities from one state to another, who creates perfectly."
+      },
+      {
+        arabic: "ٱلْمُصَوِّرُ",
+        transliteration: "Al-Musawwir",
+        meaning: "The Shaper of Beauty",
+        description: "The One who forms His creatures in different shapes and pictures, giving each creation its unique form."
+      },
+      {
+        arabic: "ٱلْغَفَّارُ",
+        transliteration: "Al-Ghaffar",
+        meaning: "The Forgiver",
+        description: "The One who forgives the sins of His servants time and time again, constantly overlooking their shortcomings."
+      },
+      {
+        arabic: "ٱلْقَهَّارُ",
+        transliteration: "Al-Qahhar",
+        meaning: "The Subduer",
+        description: "The Dominant One, the One who has perfect power and is not unable to do anything, who subdues all creation."
+      },
+      {
+        arabic: "ٱلْوَهَّابُ",
+        transliteration: "Al-Wahhab",
+        meaning: "The Giver of All",
+        description: "The One who is Generous in giving plenty without any return, who gives freely and continuously."
+      },
+      {
+        arabic: "ٱلْرَّزَّاقُ",
+        transliteration: "Ar-Razzaq",
+        meaning: "The Sustainer",
+        description: "The Provider, the One who provides all of creation with sustenance and all that they need."
+      },
+      {
+        arabic: "ٱلْفَتَّاحُ",
+        transliteration: "Al-Fattah",
+        meaning: "The Opener",
+        description: "The One who opens for His slaves the closed worldly and religious matters, the Remover of obstacles."
+      },
+      {
+        arabic: "ٱلْعَلِيمُ",
+        transliteration: "Al-'Alim",
+        meaning: "The All-Knowing",
+        description: "The Knowledgeable One whose knowledge encompasses everything, both the seen and unseen."
+      },
+      {
+        arabic: "ٱلْقَابِضُ",
+        transliteration: "Al-Qabid",
+        meaning: "The Constrictor",
+        description: "The One who constricts the sustenance by His wisdom, who withholds and restricts according to His plan."
+      },
+      {
+        arabic: "ٱلْبَاسِطُ",
+        transliteration: "Al-Basit",
+        meaning: "The Reliever",
+        description: "The One who expands and grants abundant provision to whom He wills, spreading relief and comfort."
+      },
+      {
+        arabic: "ٱلْخَافِضُ",
+        transliteration: "Al-Khafid",
+        meaning: "The Abaser",
+        description: "The One who lowers whoever He wills by His destruction and brings down the oppressors."
+      },
+      {
+        arabic: "ٱلْرَّافِعُ",
+        transliteration: "Ar-Rafi'",
+        meaning: "The Exalter",
+        description: "The One who raises whoever He wills by His endowment, elevating the believers in rank and status."
+      },
+      {
+        arabic: "ٱلْمُعِزُّ",
+        transliteration: "Al-Mu'izz",
+        meaning: "The Bestower of Honors",
+        description: "The One who gives esteem to whoever He wills, granting honor and dignity."
+      },
+      {
+        arabic: "ٱلْمُذِلُّ",
+        transliteration: "Al-Mudhill",
+        meaning: "The Humiliator",
+        description: "The One who gives degradation to whoever He wills, humbling those who deserve it through His justice."
+      },
+      {
+        arabic: "ٱلْسَّمِيعُ",
+        transliteration: "As-Sami'",
+        meaning: "The All-Hearing",
+        description: "The One who hears all things that are heard by His eternal hearing, nothing is hidden from Him."
+      },
+      {
+        arabic: "ٱلْبَصِيرُ",
+        transliteration: "Al-Basir",
+        meaning: "The All-Seeing",
+        description: "The One who sees all things that are seen by His eternal seeing, perceiving all visible and invisible."
+      },
+      {
+        arabic: "ٱلْحَكَمُ",
+        transliteration: "Al-Hakam",
+        meaning: "The Judge",
+        description: "The One who is the supreme arbitrating Judge, whose judgment is never overturned and whose justice is absolute."
+      },
+      {
+        arabic: "ٱلْعَدْلُ",
+        transliteration: "Al-'Adl",
+        meaning: "The Just",
+        description: "The One who is just in His judgment, who is never unjust to anyone and treats all with perfect fairness."
+      },
+      {
+        arabic: "ٱلْلَّطِيفُ",
+        transliteration: "Al-Latif",
+        meaning: "The Subtle One",
+        description: "The Most Gentle, the One who is kind to His slaves and endows upon them, working in subtle ways."
+      },
+      {
+        arabic: "ٱلْخَبِيرُ",
+        transliteration: "Al-Khabir",
+        meaning: "The All-Aware",
+        description: "The One who knows the truth of things, aware of all hidden matters and the reality of all affairs."
+      },
+      {
+        arabic: "ٱلْحَلِيمُ",
+        transliteration: "Al-Halim",
+        meaning: "The Forbearing",
+        description: "The One who delays punishment for those who deserve it and then He might forgive them, showing patience."
+      },
+      {
+        arabic: "ٱلْعَظِيمُ",
+        transliteration: "Al-'Azim",
+        meaning: "The Magnificent",
+        description: "The One deserving of veneration, the Most Great whose magnificence is beyond comprehension."
+      }
+    ];
+
+    // Generate cards
+    const cardsContainer = document.getElementById('cards-container');
+    namesData.forEach((name, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-header">
+          <button class="audio-btn" onclick="playAudio(${index})" title="Play pronunciation">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="calligraphy">
+          <img src="${index + 1}.png" alt="${name.transliteration} Calligraphy">
+        </div>
+        <div class="card-content">
+          <h2>${name.arabic}</h2>
+          <div class="transliteration">${name.transliteration}</div>
+          <div class="meaning">Meaning: ${name.meaning}</div>
+          <div class="description">${name.description}</div>
+        </div>
+      `;
+      cardsContainer.appendChild(card);
+    });
+
+    // Section navigation
+    function showSection(sectionId) {
+      document.querySelectorAll('.landing, .cards-section, .info-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Audio playback function (placeholder - you'll need to add actual MP3 files)
+    function playAudio(index) {
+      // In a real implementation, you would have MP3 files for each name
+      // For example: const audio = new Audio(`audio/name_${index + 1}.mp3`);
+      // audio.play();
+      
+      //alert(`Audio playback for ${namesData[index].transliteration}\n\nTo enable audio, add MP3 files named:\naudio/${index + 1}.mp3`);
+      
+      // Uncomment below when you have audio files:
+      
+      const audio = new Audio(`${index + 1}.mp3`);
+      audio.play().catch(err => {
+        console.error('Error playing audio:', err);
+        alert('Audio file not found');
+      });
+      
+    }
+  </script>
+</body>
+</html>

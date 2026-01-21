@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>33 Names of Allah Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom right, #FFF8F0, #FFF0F5, #E0FFFF);
+        color: #333;
+    }
+
+    /* FLASHING BANNER */
+    .banner {
+        width: 100%;
+        padding: 15px 0;
+        background: linear-gradient(to right, #FFD700, #FFA500);
+        color: #0B1E3F;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.2em;
+        animation: flash 1.2s linear infinite alternate;
+        box-shadow: 0 0 10px #FFD700;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    @keyframes flash {
+        0% {opacity: 1; text-shadow: 0 0 5px #FFF;}
+        50% {opacity: 0.7; text-shadow: 0 0 15px #FFD700;}
+        100% {opacity: 1; text-shadow: 0 0 5px #FFF;}
+    }
+
+    header {
+        text-align: center;
+        padding: 30px 20px;
+        background: linear-gradient(to right, #B0E0E6, #E6E6FA);
+        border-bottom: 2px solid #FFD700;
+    }
+    h1 {
+        font-size: 3em;
+        color: #0B1E3F;
+        text-shadow: 0 0 8px #FFD700;
+    }
+    p {
+        font-size: 1.1em;
+        color: #333;
+    }
+
+    .tracker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        max-width: 1000px;
+        margin: 30px auto;
+       
+    }
+
+    .day-card {
+        background: linear-gradient(145deg, #FFFACD, #FFE4E1);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(192,192,192,0.4);
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+        min-height: 200px;
+    }
+
+    .day-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(218,165,32,0.5);
+        background: linear-gradient(145deg, #FFF0F5, #FFEFD5);
+    }
+
+    .name-info {
+        display: none;
+        margin-top: 15px;
+        padding: 15px;
+        background: linear-gradient(to bottom, #F0FFF0, #E6E6FA);
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(192,192,192,0.3);
+        text-align: left;
+        min-height: 130px;
+        word-wrap: break-word;
+    }
+
+    .name-info p {
+        margin: 5px 0;
+    }
+
+    .checkbox-container {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+
+    #completion-message {
+        display: none;
+        text-align: center;
+        margin: 30px;
+        padding: 20px;
+        background: linear-gradient(to right, #FFD700, #FFA500);
+        color: #0B1E3F;
+        border-radius: 15px;
+        font-size: 1.5em;
+        text-shadow: 0 0 5px #FFF;
+    } 
+</style>
+</head>
+<body>
+
+<div class="banner">
+    For more information, check out our website (<strong>أسماء الله الحسنى</strong>)
+</div>
+
+<header>
+    <h1>33 Names of Allah Tracker</h1>
+    <p>Hover over a day to see the Name, meaning, and pronunciation. Check the box when learned!</p>
+</header>
+
+<div class="tracker" id="tracker"></div>
+
+<div id="completion-message">
+    🎉 Hooray! You completed learning all 33 Names! 🎉<br>
+    You can now <a href="#" onclick="window.print()">print your certificate</a>
+</div>
+
+<script>
+    const tracker = document.getElementById('tracker');
+    const completionMessage = document.getElementById('completion-message');
+
+    const names = [
+        {arabic:"الرَّحْمَنُ", transliteration:"Ar‑Rahman", meaning:"The Most Merciful"},
+        {arabic:"الرَّحِيمُ", transliteration:"Ar‑Raheem", meaning:"The Especially Merciful"},
+        {arabic:"الْمَلِكُ", transliteration:"Al‑Malik", meaning:"The King, The Owner of Dominion"},
+        {arabic:"الْقُدُّوسُ", transliteration:"Al‑Quddus", meaning:"The Most Holy, The Most Sacred"},
+        {arabic:"السَّلَامُ", transliteration:"As‑Salam", meaning:"The Source of Peace"},
+        {arabic:"الْمُؤْمِنُ", transliteration:"Al‑Mu’min", meaning:"The Infuser of Faith and Security"},
+        {arabic:"الْمُهَيْمِنُ", transliteration:"Al‑Muhaymin", meaning:"The Preserver of Safety"},
+        {arabic:"الْعَزِيزُ", transliteration:"Al‑Aziz", meaning:"The All Mighty"},
+        {arabic:"الْجَبَّارُ", transliteration:"Al‑Jabbar", meaning:"The Compeller, The Restorer"},
+        {arabic:"الْمُتَكَبِّرُ", transliteration:"Al‑Mutakabbir", meaning:"The Supreme, The Majestic"},
+        {arabic:"الْخَالِقُ", transliteration:"Al‑Khaliq", meaning:"The Creator, The Maker"},
+        {arabic:"الْبَارِئُ", transliteration:"Al‑Baari’", meaning:"The Evolver"},
+        {arabic:"الْمُصَوِّرُ", transliteration:"Al‑Musawwir", meaning:"The Fashioner, The Shaper"},
+        {arabic:"الْغَفَّارُ", transliteration:"Al‑Ghaffar", meaning:"The Great Forgiver"},
+        {arabic:"الْقَهَّارُ", transliteration:"Al‑Qahhar", meaning:"The All‑Prevailing One"},
+        {arabic:"الْوَهَّابُ", transliteration:"Al‑Wahhab", meaning:"The Supreme Bestower"},
+        {arabic:"الرَّزَّاقُ", transliteration:"Ar‑Razzaq", meaning:"The Provider"},
+        {arabic:"الْفَتَّاحُ", transliteration:"Al‑Fattah", meaning:"The Opener, The Judge"},
+        {arabic:"الْعَلِيمُ", transliteration:"Al‑‘Aleem", meaning:"The All‑Knowing"},
+        {arabic:"الْقَابِضُ", transliteration:"Al‑Qabid", meaning:"The Withholder"},
+        {arabic:"الْبَاسِطُ", transliteration:"Al‑Basit", meaning:"The Expander"},
+        {arabic:"الْخَافِضُ", transliteration:"Al‑Khafidh", meaning:"The Reducer, The Abaser"},
+        {arabic:"الرَّافِعُ", transliteration:"Ar‑Rafi’", meaning:"The Exalter"},
+        {arabic:"الْمُعِزّ", transliteration:"Al-Muizz", meaning:"The Honourer"},
+        {arabic:"الْمُذِلّ", transliteration:"Al-Mudhil", meaning:"The Humilier"},
+        {arabic:"السَّمِيع", transliteration:"As-Sami'", meaning:"The All-Hearing"},
+        {arabic:"الْبَصِير", transliteration:"Al-Basir", meaning:"The All-Seeing"},
+        {arabic:"الْحَكَم", transliteration:"Al-Hakam", meaning:"The Judge"},
+        {arabic:"الْعَدْل", transliteration:"Al-Adl", meaning:"The Utterly Just"},
+        {arabic:"اللَّطِيف", transliteration:"Al-Latif", meaning:"The Subtle, The Most Gentle"},
+        {arabic:"الخَبِير", transliteration:"Al-Khabir", meaning:"The All-Aware"},
+        {arabic:"الحَلِيم", transliteration:"Al-Halim", meaning:"The Most Forbearing"},
+        {arabic:"الْعَظِيم", transliteration:"Al-‘Azim", meaning:"The Magnificent"}
+    ];
+
+    let completedDays = JSON.parse(localStorage.getItem('completedDays')) || [];
+
+    function updateCompletion(){
+        if(completedDays.length === names.length){
+            completionMessage.style.display = 'block';
+        } else {
+            completionMessage.style.display = 'none';
+        }
+    }
+
+    for(let i=0; i<names.length; i++){
+        const dayCard = document.createElement('div');
+        dayCard.className = 'day-card';
+        dayCard.innerHTML = `<strong>Day ${i+1}</strong>`;
+
+        const info = document.createElement('div');
+        info.className = 'name-info';
+        info.innerHTML = `
+            <p><strong>Arabic:</strong> ${names[i].arabic}</p>
+            <p><strong>Transliteration:</strong> ${names[i].transliteration}</p>
+            <p><strong>Meaning:</strong> ${names[i].meaning}</p>
+        `;
+
+        const checkboxContainer = document.createElement('div');
+        checkboxContainer.className = 'checkbox-container';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = completedDays.includes(i+1);
+        checkbox.addEventListener('change', ()=>{
+            if(checkbox.checked){
+                if(!completedDays.includes(i+1)) completedDays.push(i+1);
+            } else {
+                completedDays = completedDays.filter(day => day !== i+1);
+            }
+            localStorage.setItem('completedDays', JSON.stringify(completedDays));
+            updateCompletion();
+        });
+        const label = document.createElement('label');
+        label.textContent = "Learned!";
+        checkboxContainer.appendChild(checkbox);
+        checkboxContainer.appendChild(label);
+
+        info.appendChild(checkboxContainer);
+        dayCard.appendChild(info);
+
+        dayCard.addEventListener('mouseenter', () => info.style.display = 'block');
+        dayCard.addEventListener('mouseleave', () => info.style.display = 'none');
+
+        tracker.appendChild(dayCard);
+    }
+
+    updateCompletion();
+</script>
+
+</body>
+</html>
